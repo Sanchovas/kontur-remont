@@ -1,0 +1,297 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Дизайн-токены КОНТУР // РЕМОНТ
+   Тёплый архитектурный фон, графит и терракота + горчично-охристые акценты
+--------------------------------------------------------------------------- */
+@theme {
+  --color-paper: #f4f0e8;
+  --color-paper-deep: #eae4d8;
+  --color-card: #fffdf9;
+  --color-line: #ddd5c7;
+  --color-line-strong: #c9bfae;
+  --color-ink: #1e2422;
+  --color-ink-soft: #2a322f;
+  --color-muted: #69665e;
+  --color-accent: #b9522c;
+  --color-accent-dark: #963e1e;
+  --color-accent-soft: #f6e6dc;
+  --color-ochre: #d59a2d;
+  --color-ochre-dark: #855a10;
+  --color-ochre-soft: #f8ecd2;
+
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --shadow-soft: 0 1px 2px rgba(30, 36, 34, 0.04), 0 14px 34px -16px rgba(30, 36, 34, 0.16);
+  --shadow-lift: 0 2px 4px rgba(30, 36, 34, 0.05), 0 28px 60px -24px rgba(30, 36, 34, 0.28);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 92px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-image:
+      radial-gradient(1100px 560px at 88% -6%, rgba(213, 154, 45, 0.09), transparent 62%),
+      radial-gradient(900px 520px at -12% 22%, rgba(185, 82, 44, 0.05), transparent 60%);
+    background-attachment: fixed;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  button {
+    font-family: inherit;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: #fff;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ------------------------------- Анимации -------------------------------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes konturOverlayIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes konturPanelIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes konturSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes konturPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  60% {
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes konturCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes konturPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.82);
+  }
+}
+
+.animate-overlay {
+  animation: konturOverlayIn 0.24s ease-out both;
+}
+.animate-panel {
+  animation: konturPanelIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-menu {
+  animation: konturSlideDown 0.24s ease-out both;
+}
+.animate-pop {
+  animation: konturPop 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-price {
+  animation: konturPop 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-card {
+  opacity: 0;
+  animation: konturCardIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.animate-live-dot {
+  animation: konturPulse 1.8s ease-in-out infinite;
+}
+
+/* ---------------------------- Ползунок площади --------------------------- */
+.range-input {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--color-accent) 0 var(--fill, 50%),
+    var(--color-line) var(--fill, 50%) 100%
+  );
+  outline: none;
+  cursor: pointer;
+}
+.range-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: #fff;
+  border: 4px solid var(--color-accent);
+  box-shadow: 0 6px 16px -4px rgba(185, 82, 44, 0.55);
+  cursor: grab;
+  transition: transform 0.16s ease;
+}
+.range-input::-webkit-slider-thumb:active {
+  cursor: grabbing;
+  transform: scale(1.08);
+}
+.range-input::-moz-range-thumb {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: #fff;
+  border: 4px solid var(--color-accent);
+  box-shadow: 0 6px 16px -4px rgba(185, 82, 44, 0.55);
+  cursor: grab;
+}
+.range-input:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 6px rgba(185, 82, 44, 0.2);
+}
+
+/* ----------------------- Архитектурные сетки и фон ----------------------- */
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(30, 36, 34, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 36, 34, 0.065) 1px, transparent 1px),
+    linear-gradient(to right, rgba(30, 36, 34, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 36, 34, 0.032) 1px, transparent 1px);
+  background-size:
+    128px 128px,
+    128px 128px,
+    32px 32px,
+    32px 32px;
+  background-position: center top;
+}
+
+.blueprint-soft {
+  background-color: var(--color-paper);
+  background-image:
+    linear-gradient(to right, rgba(30, 36, 34, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 36, 34, 0.06) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.blueprint-dark {
+  background-image:
+    linear-gradient(to right, rgba(244, 240, 232, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 240, 232, 0.055) 1px, transparent 1px),
+    linear-gradient(to right, rgba(244, 240, 232, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 240, 232, 0.025) 1px, transparent 1px);
+  background-size:
+    128px 128px,
+    128px 128px,
+    32px 32px,
+    32px 32px;
+}
+
+.paper-texture {
+  background-image:
+    radial-gradient(circle at 16% 22%, rgba(213, 154, 45, 0.1) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 76% 68%, rgba(30, 36, 34, 0.05) 0 1.5px, transparent 2px);
+  background-size:
+    58px 58px,
+    84px 84px;
+}
+
+/* ------------------------------ Скроллбар ------------------------------- */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Плавное появление контента при переключении шагов */
+.step-enter {
+  animation: konturSlideDown 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
