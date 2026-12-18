@@ -458,7 +458,7 @@ export default function Configurator({ onCallEngineer }) {
                     <p className="mt-1 font-mono text-[15px] font-bold leading-none text-ink">{PREVIEW_AREA} м²</p>
                   </div>
                   <div className="rounded-xl border border-line bg-paper/60 px-3 py-2.5">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.11em] text-muted">Точек на плане</p>
+                    <p className="text-[10px] font-bold uppercase tracking-[0.11em] text-muted">Узлов и групп на плане</p>
                     <p className="mt-1 font-mono text-[15px] font-bold leading-none text-ink">{pointCount}</p>
                   </div>
                   <div className="rounded-xl border border-line bg-paper/60 px-3 py-2.5">

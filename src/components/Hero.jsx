@@ -30,7 +30,7 @@ export default function Hero({ onOpenProject }) {
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto grid max-w-[1240px] items-center gap-12 px-4 pb-16 pt-9 sm:px-6 sm:pt-12 lg:px-8 lg:pb-24 lg:pt-16 xl:grid-cols-[1.02fr_0.98fr] xl:gap-14">
+      <div className="relative mx-auto grid max-w-[1240px] items-center gap-12 px-4 pb-16 pt-9 sm:px-6 sm:pt-12 lg:px-8 lg:pb-20 lg:pt-11 xl:grid-cols-[1.02fr_0.98fr] xl:gap-14">
         <div>
           <Reveal>
             <Badge icon={ShieldCheck}>Фиксируем смету в договоре — без доплат в процессе работ</Badge>
@@ -66,7 +66,7 @@ export default function Hero({ onOpenProject }) {
           </Reveal>
 
           <Reveal delay={240}>
-            <dl className="mt-10 grid grid-cols-1 gap-x-5 gap-y-5 border-t border-line pt-7 sm:grid-cols-3">
+            <dl className="mt-10 grid grid-cols-1 gap-x-5 gap-y-5 border-t border-line pt-7 sm:grid-cols-3 lg:mt-8">
               {FACTS.map((fact) => (
                 <div key={fact.title} className="flex items-start gap-3">
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-line bg-card text-accent">
@@ -104,18 +104,20 @@ export default function Hero({ onOpenProject }) {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-ink/65 via-ink/5 to-ink/20" aria-hidden="true" />
 
-              <span className="absolute left-3 top-3 inline-flex items-center gap-2 rounded-full border border-paper/25 bg-ink/65 px-3 py-1.5 text-[10.5px] font-bold uppercase tracking-[0.14em] text-paper backdrop-blur-md sm:left-4 sm:top-4">
-                <span className="h-1.5 w-1.5 rounded-full bg-ochre" aria-hidden="true" />
-                Реализованный объект
-              </span>
               <span className="absolute right-3 top-3 rounded-full bg-paper/92 px-3 py-1.5 font-mono text-[11.5px] font-semibold text-ink backdrop-blur-md sm:right-4 sm:top-4">
                 № 01 / 6
               </span>
 
               <div className="absolute inset-x-3 bottom-3 flex items-end justify-between gap-3 sm:inset-x-4 sm:bottom-4">
-                <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-paper/85">
-                  Сдан по чек-листу 48/48
-                </p>
+                <div className="flex flex-col items-start gap-2">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-paper/25 bg-ink/65 px-3 py-1.5 text-[10.5px] font-bold uppercase tracking-[0.14em] text-paper backdrop-blur-md">
+                    <span className="h-1.5 w-1.5 rounded-full bg-ochre" aria-hidden="true" />
+                    Реализованный объект
+                  </span>
+                  <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-paper/85">
+                    Сдан по чек-листу 48/48
+                  </p>
+                </div>
                 <span className="hidden items-center gap-1.5 rounded-full bg-paper/92 px-3 py-1 text-[11.5px] font-semibold text-ink backdrop-blur sm:inline-flex xl:hidden">
                   <Clock className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
                   {project.duration}

@@ -2,7 +2,7 @@ import { useEffect, useId, useState } from "react";
 import { Check, CircleCheck, Send, User } from "lucide-react";
 import { Button, Spinner } from "./ui";
 import { getMessengerName } from "./BrandIcons";
-import { Field, FormError, MessengerPicker, PhoneInput, TextArea, TextInput } from "./fields";
+import { ContactPicker, Field, FormError, PhoneInput, TextArea, TextInput, getContactHint } from "./fields";
 import { cn, isValidName, isValidPhone, submitLead } from "../lib/utils";
 
 const EMPTY = { name: "", phone: "", messenger: "telegram", comment: "" };
@@ -78,15 +78,16 @@ export default function LeadForm({
         </div>
         <h3 className="mt-5 text-2xl">Заявка принята!</h3>
         <p className="mx-auto mt-3 max-w-md text-[15px] leading-relaxed text-muted">
-          Спасибо, {values.name.trim() || "друг"}! Инженер «КОНТУР // РЕМОНТ» свяжется с вами в течение 15 минут в рабочее
-          время, согласует удобное время выезда и ответит в {getMessengerName(values.messenger)}.
+          {values.messenger === "phone"
+            ? `Спасибо, ${values.name.trim() || "друг"}! Инженер «КОНТУР // РЕМОНТ» перезвонит в течение 15 минут в рабочее время и согласует удобное время выезда.`
+            : `Спасибо, ${values.name.trim() || "друг"}! Инженер «КОНТУР // РЕМОНТ» свяжется с вами в течение 15 минут в рабочее время, согласует удобное время выезда и ответит в ${getMessengerName(values.messenger)}.`}
         </p>
 
         <dl className="mx-auto mt-6 max-w-md space-y-2 rounded-2xl border border-line bg-paper/70 p-4 text-left">
           {[
             ["Имя", values.name.trim() || "—"],
             ["Телефон", values.phone],
-            ["Ответить в", getMessengerName(values.messenger)],
+            ["Способ связи", values.messenger === "phone" ? "По телефону" : getMessengerName(values.messenger)],
           ].map(([label, value]) => (
             <div key={label} className="flex items-center justify-between gap-4 text-[13px]">
               <dt className="text-muted">{label}</dt>
@@ -136,8 +137,12 @@ export default function LeadForm({
         </Field>
       </div>
 
-      <Field label="Куда удобнее ответить" hint="Инженер напишет в мессенджер или позвонит — как вам комфортнее">
-        <MessengerPicker value={values.messenger} onChange={update("messenger")} />
+      <Field label="Куда удобнее ответить" hint={getContactHint(values.messenger)}>
+        <ContactPicker
+          value={values.messenger}
+          onChange={update("messenger")}
+          ariaLabel="Куда удобнее ответить: Telegram, MAX или по телефону"
+        />
       </Field>
 
       <Field label="Комментарий" hint="Необязательно: ЖК, площадь, удобное время выезда">
@@ -168,8 +173,9 @@ export default function LeadForm({
       </Button>
 
       <p className="text-center text-[11.5px] leading-relaxed text-muted">
-        Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных. Не звоним без спроса и не передаём номер
-        третьим лицам.
+        {values.messenger === "phone"
+          ? "Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных. Перезвоним один раз в течение 15 минут в рабочее время и не передаём номер третьим лицам."
+          : "Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных. Инженер напишет в мессенджер без спама и навязчивых звонков и не передаёт номер третьим лицам."}
       </p>
     </form>
   );

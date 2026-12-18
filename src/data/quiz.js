@@ -10,7 +10,7 @@ export const HOUSING_TYPES = [
     shortName: "бетон",
     hint: "Монолит или кирпич без стяжки и штукатурки",
     workCoeff: 1.08,
-    materialCoeff: 1.0,
+    materialCoeff: 1.08,
     durationCoeff: 1.08,
   },
   {
@@ -19,7 +19,7 @@ export const HOUSING_TYPES = [
     shortName: "White Box",
     hint: "Стяжка и штукатурка уже есть от застройщика",
     workCoeff: 1.0,
-    materialCoeff: 0.72,
+    materialCoeff: 1.0,
     durationCoeff: 1.0,
   },
   {
@@ -28,7 +28,7 @@ export const HOUSING_TYPES = [
     shortName: "вторичка с демонтажем",
     hint: "Демонтаж до основания, вывоз мусора, новые стояки",
     workCoeff: 1.17,
-    materialCoeff: 1.1,
+    materialCoeff: 1.17,
     durationCoeff: 1.16,
   },
 ];
@@ -38,7 +38,7 @@ export const TARIFFS = [
     id: "basic",
     name: "Базовый",
     pricePerM2: 22000,
-    materialsPerM2: 5800,
+    materialsPerM2: 8800,
     daysPerM2: 0.5,
     fixedDays: 14,
     hint: "Для аренды и небольших квартир: ровные стены, надёжная электрика и сантехника по ГОСТ.",
@@ -47,7 +47,7 @@ export const TARIFFS = [
     id: "capital",
     name: "Капитальный",
     pricePerM2: 30000,
-    materialsPerM2: 7400,
+    materialsPerM2: 12000,
     daysPerM2: 0.78,
     fixedDays: 15,
     hint: "Для постоянного проживания: больше точек электрики, коллекторная разводка, запас по нагрузке.",
@@ -56,7 +56,7 @@ export const TARIFFS = [
     id: "designer",
     name: "Дизайнерский",
     pricePerM2: 38000,
-    materialsPerM2: 9000,
+    materialsPerM2: 15200,
     daysPerM2: 0.83,
     fixedDays: 17,
     hint: "Сложные решения: скрытые двери, сценарии света, крупноформатный керамогранит, подготовка Q3.",
@@ -168,7 +168,7 @@ export function calculateEstimate({ housingId, area, bathrooms, tariffId, option
     }
   });
 
-  // --- Черновые материалы ---
+  // --- Черновые материалы (~40% от стоимости работ, с тем же коэффициентом типа жилья) ---
   const baseMaterialsRaw = areaValue * tariff.materialsPerM2 * housing.materialCoeff;
   const materialLines = [
     {

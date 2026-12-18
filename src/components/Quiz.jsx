@@ -36,7 +36,7 @@ import { cn, formatNumber, formatPrice, isValidName, isValidPhone, submitLead } 
 import HousingIcon from "./HousingIcon";
 import Reveal, { SectionHeading } from "./Reveal";
 import { Badge, Button, Spinner } from "./ui";
-import { Field, FormError, ContactPicker, PhoneInput, TextInput } from "./fields";
+import { Field, FormError, ContactPicker, PhoneInput, TextInput, getContactHint } from "./fields";
 import { getMessengerName } from "./BrandIcons";
 
 function OptionCard({ active, onClick, children, className, role = "radio" }) {
@@ -206,7 +206,7 @@ export default function Quiz() {
               tone="light"
               eyebrow="Калькулятор сметы"
               title="Рассчитайте смету за 1 минуту"
-              subtitle="Ответьте на три вопроса о квартире и выберите, куда отправить расчёт. Калькулятор считает по тем же ставкам, что и конфигуратор, — без «средних цен по рынку»."
+              subtitle="Ответьте на четыре вопроса о квартире и выберите, куда отправить расчёт. Калькулятор считает по тем же ставкам, что и конфигуратор, — без «средних цен по рынку»."
             />
           </Reveal>
           <Reveal delay={80} className="shrink-0">
@@ -338,7 +338,7 @@ export default function Quiz() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate>
-                <div className="grid lg:grid-cols-[1.22fr_0.78fr]">
+                <div className={cn("grid", step < 3 && "lg:grid-cols-[1.22fr_0.78fr]")}>
                   {/* ------------------------- Основная часть ------------------------- */}
                   <div className="p-5 sm:p-7">
                     {/* ---------------------------- Шаг 1 ---------------------------- */}
@@ -678,14 +678,10 @@ export default function Quiz() {
                         </details>
 
                         <div className="mt-6 space-y-4">
-                          <Field
-                            label="Куда отправить смету"
-                            hint="Инженер пришлёт расчёт и согласует удобное время бесплатного замера"
-                          >
+                          <Field label="Куда отправить смету" hint={getContactHint(channel)}>
                             <ContactPicker
                               value={channel}
                               onChange={setChannel}
-                              withPhone
                               ariaLabel="Куда отправить смету: Telegram, MAX или по телефону"
                             />
                           </Field>
@@ -740,8 +736,9 @@ export default function Quiz() {
                           </Button>
 
                           <p className="text-center text-[11.5px] leading-relaxed text-muted">
-                            Без спама и навязчивых звонков. Перезвоним один раз, чтобы согласовать время замера. Нажимая
-                            кнопку, вы соглашаетесь с политикой обработки персональных данных.
+                            {channel === "phone"
+                              ? "Перезвоним один раз в течение 15 минут в рабочее время, чтобы согласовать время замера. Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных."
+                              : "Инженер напишет в мессенджер без спама и навязчивых звонков, чтобы согласовать время замера. Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных."}
                           </p>
                         </div>
                       </div>
@@ -792,6 +789,7 @@ export default function Quiz() {
                   </div>
 
                   {/* ------------------------- Сводка справа ------------------------- */}
+                  {step < 3 ? (
                   <aside className="border-t border-line bg-paper/70 p-5 sm:p-7 lg:border-l lg:border-t-0">
                     <div className="lg:sticky lg:top-24">
                       <div className="flex items-center justify-between gap-3">
@@ -890,6 +888,7 @@ export default function Quiz() {
                       </p>
                     </div>
                   </aside>
+                  ) : null}
                 </div>
               </form>
             )}
@@ -899,7 +898,7 @@ export default function Quiz() {
         <Reveal delay={120}>
           <div className="mx-auto mt-8 flex max-w-5xl flex-col items-center gap-3 text-center sm:flex-row sm:justify-between sm:text-left">
             <p className="text-[12.5px] leading-relaxed text-paper/60">
-              Цифры совпадают с реальными сметами объектов: например, 64 м² по White Box в капитальном тарифе — это{" "}
+              Цифры совпадают с реальными сметами объектов: например, 64 м² в новостройке (бетон) в капитальном тарифе — это{" "}
               <span className="font-mono text-paper/85">1 920 000 ₽</span> за работы.
             </p>
             <div className="flex shrink-0 flex-wrap justify-center gap-2">

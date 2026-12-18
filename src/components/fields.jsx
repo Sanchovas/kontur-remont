@@ -89,16 +89,22 @@ const PHONE_CHANNEL = {
   ring: "border-accent/40 bg-accent-soft",
 };
 
+export function getContactHint(id) {
+  return id === "phone"
+    ? "Перезвоним один раз в течение 15 минут в рабочее время"
+    : "Инженер напишет в мессенджер без спама и навязчивых звонков";
+}
+
 /**
- * Выбор канала ответа: Telegram / MAX, а для калькулятора — ещё и звонок.
- * Используется в формах заявки и на четвёртом шаге расчёта.
+ * Единый выбор канала ответа: Telegram / MAX / звонок.
+ * Используется во всех формах заявки и на четвёртом шаге расчёта.
  */
-export function ContactPicker({ value, onChange, withPhone = false, className, ariaLabel }) {
-  const options = withPhone ? [...MESSENGERS, PHONE_CHANNEL] : MESSENGERS;
+export function ContactPicker({ value, onChange, className, ariaLabel }) {
+  const options = [...MESSENGERS, PHONE_CHANNEL];
 
   return (
     <div
-      className={cn("grid gap-2.5", withPhone ? "grid-cols-1 sm:grid-cols-3" : "grid-cols-2", className)}
+      className={cn("grid grid-cols-1 gap-2.5 sm:grid-cols-3", className)}
       role="radiogroup"
       aria-label={ariaLabel ?? "Куда удобнее ответить"}
     >
@@ -136,14 +142,14 @@ export function ContactPicker({ value, onChange, withPhone = false, className, a
   );
 }
 
-/** Совместимый алиас для форм, где нужны только мессенджеры. */
+/** Совместимый алиас для старых импортов. */
 export function MessengerPicker({ value, onChange, className }) {
   return (
     <ContactPicker
       value={value}
       onChange={onChange}
       className={className}
-      ariaLabel="Куда удобнее ответить: Telegram или MAX"
+      ariaLabel="Куда удобнее ответить: Telegram, MAX или по телефону"
     />
   );
 }
