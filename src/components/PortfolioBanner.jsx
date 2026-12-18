@@ -7,10 +7,10 @@ const PORTFOLIO_URL = "https://t.me/Sanchovaz";
 /** Авторская плашка-связка с портфолио разработчика перед футером. */
 export default function PortfolioBanner() {
   return (
-    <section className="bg-paper">
-      <div className="mx-auto max-w-[1240px] px-4 pb-14 pt-2 sm:px-6 sm:pb-16 lg:px-8">
+    <section className="bg-paper py-8">
+      <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="blueprint-dark relative overflow-hidden rounded-[30px] bg-ink px-5 py-7 text-paper shadow-lift sm:px-8 sm:py-8 lg:px-10">
+          <div className="blueprint-dark relative overflow-hidden rounded-2xl bg-ink px-5 py-7 text-paper shadow-lift sm:px-8 sm:py-8 lg:px-10">
             <div
               className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-accent/30 blur-3xl"
               aria-hidden="true"

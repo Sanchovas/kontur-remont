@@ -1,13 +1,26 @@
-import { useMemo, useState } from "react";
-import { ArrowRight, Clock, Ruler } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Clock, Ruler } from "lucide-react";
 import { PROJECTS, PROJECT_FILTERS } from "../data/projects";
 import { cn, formatPrice } from "../lib/utils";
 import Reveal, { SectionHeading } from "./Reveal";
 
-function ProjectCard({ project, onOpen, index }) {
+const DESKTOP_VISIBLE = 3;
+
+function pluralObjects(count) {
+  const mod10 = count % 10;
+  const mod100 = count % 100;
+  if (mod10 === 1 && mod100 !== 11) return "объект";
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return "объекта";
+  return "объектов";
+}
+
+function ProjectCard({ project, onOpen, index, className }) {
   return (
     <article
-      className="group relative flex h-full animate-card flex-col overflow-hidden rounded-3xl border border-line bg-card shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:border-ink/15 hover:shadow-lift"
+      className={cn(
+        "group relative flex animate-card flex-col overflow-hidden rounded-3xl border border-line bg-card shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:border-ink/15 hover:shadow-lift",
+        className
+      )}
       style={{ animationDelay: `${Math.min(index * 55, 275)}ms` }}
     >
       <button
@@ -78,11 +91,59 @@ function ProjectCard({ project, onOpen, index }) {
 
 export default function Catalog({ onOpenProject }) {
   const [filterId, setFilterId] = useState("all");
+  const [expanded, setExpanded] = useState(false);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const scrollerRef = useRef(null);
 
   const projects = useMemo(
     () => (filterId === "all" ? PROJECTS : PROJECTS.filter((project) => project.category === filterId)),
     [filterId]
   );
+
+  const updateActiveSlide = useCallback(() => {
+    const el = scrollerRef.current;
+    if (!el || !el.children.length) return;
+    const paddingLeft = parseFloat(window.getComputedStyle(el).paddingLeft) || 0;
+    const anchor = el.getBoundingClientRect().left + paddingLeft;
+    let closest = 0;
+    let minDist = Infinity;
+    Array.from(el.children).forEach((child, index) => {
+      const dist = Math.abs(child.getBoundingClientRect().left - anchor);
+      if (dist < minDist) {
+        minDist = dist;
+        closest = index;
+      }
+    });
+    setActiveSlide(closest);
+  }, []);
+
+  useEffect(() => {
+    setExpanded(false);
+    setActiveSlide(0);
+    if (scrollerRef.current) scrollerRef.current.scrollLeft = 0;
+  }, [filterId]);
+
+  useEffect(() => {
+    window.addEventListener("resize", updateActiveSlide);
+    return () => window.removeEventListener("resize", updateActiveSlide);
+  }, [updateActiveSlide]);
+
+  const scrollToSlide = (index) => {
+    const el = scrollerRef.current;
+    const maxIndex = Math.max(projects.length - 1, 0);
+    const target = Math.min(Math.max(index, 0), maxIndex);
+    if (!el) return;
+    const child = el.children[target];
+    if (child) {
+      const paddingLeft = parseFloat(window.getComputedStyle(el).paddingLeft) || 0;
+      const delta = child.getBoundingClientRect().left - el.getBoundingClientRect().left - paddingLeft;
+      el.scrollTo({ left: el.scrollLeft + delta, behavior: "smooth" });
+    }
+    setActiveSlide(target);
+  };
+
+  const hiddenDesktopCount = Math.max(projects.length - DESKTOP_VISIBLE, 0);
+  const safeActive = Math.min(activeSlide, Math.max(projects.length - 1, 0));
 
   return (
     <section id="objects" className="relative border-y border-line bg-paper-deep">
@@ -149,11 +210,76 @@ export default function Catalog({ onOpenProject }) {
           </div>
         </Reveal>
 
-        <div key={filterId} className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div
+          key={filterId}
+          ref={scrollerRef}
+          onScroll={updateActiveSlide}
+          className="no-scrollbar relative -mx-4 mt-7 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto overscroll-x-contain px-4 pb-1 md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0 md:pb-0 md:snap-none"
+        >
           {projects.map((project, index) => (
-            <ProjectCard key={project.id} project={project} onOpen={onOpenProject} index={index} />
+            <ProjectCard
+              key={project.id}
+              project={project}
+              onOpen={onOpenProject}
+              index={index}
+              className={cn(
+                "w-[85vw] shrink-0 snap-start md:w-auto md:shrink",
+                !expanded && index >= DESKTOP_VISIBLE && "md:hidden"
+              )}
+            />
           ))}
         </div>
+
+        {projects.length > 1 && (
+          <div className="mt-4 flex items-center justify-between gap-3 md:hidden">
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => scrollToSlide(safeActive - 1)}
+                disabled={safeActive === 0}
+                aria-label="Предыдущий объект"
+                className="grid h-10 w-10 place-items-center rounded-full border border-line bg-card text-ink transition hover:border-ink/20 hover:shadow-soft focus-visible:ring-4 focus-visible:ring-accent/20 disabled:cursor-default disabled:opacity-35 disabled:hover:border-line disabled:hover:shadow-none"
+              >
+                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollToSlide(safeActive + 1)}
+                disabled={safeActive >= projects.length - 1}
+                aria-label="Следующий объект"
+                className="grid h-10 w-10 place-items-center rounded-full border border-line bg-card text-ink transition hover:border-ink/20 hover:shadow-soft focus-visible:ring-4 focus-visible:ring-accent/20 disabled:cursor-default disabled:opacity-35 disabled:hover:border-line disabled:hover:shadow-none"
+              >
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+            <p className="font-mono text-[12px] font-semibold text-muted" aria-live="polite">
+              <span className="text-ink">{safeActive + 1}</span> / {projects.length}
+            </p>
+          </div>
+        )}
+
+        {hiddenDesktopCount > 0 && (
+          <div className="mt-6 hidden justify-center md:flex">
+            <button
+              type="button"
+              onClick={() => setExpanded((value) => !value)}
+              aria-expanded={expanded}
+              className="inline-flex items-center gap-2 rounded-full border border-line bg-card px-5 py-3 text-[13.5px] font-semibold text-ink transition hover:border-ink/20 hover:shadow-soft focus-visible:ring-4 focus-visible:ring-accent/20"
+            >
+              {expanded ? (
+                <>
+                  Свернуть до 3
+                  <ChevronUp className="h-4 w-4 text-accent" aria-hidden="true" />
+                </>
+              ) : (
+                <>
+                  Показать ещё {hiddenDesktopCount} {pluralObjects(hiddenDesktopCount)}
+                  <ChevronDown className="h-4 w-4 text-accent" aria-hidden="true" />
+                </>
+              )}
+            </button>
+          </div>
+        )}
 
         <Reveal delay={80}>
           <p className="mt-8 max-w-3xl text-[13px] leading-relaxed text-muted">
