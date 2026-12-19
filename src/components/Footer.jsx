@@ -108,12 +108,12 @@ export default function Footer() {
           <p className="text-[12px] text-paper/50">
             Разработка сайта: Александр{" "}
             <a
-              href="https://t.me/Sanchovaz"
+              href="https://t.me/Moryganov"
               target="_blank"
               rel="noopener noreferrer"
               className="font-semibold text-ochre underline-offset-4 transition hover:underline"
             >
-              (@Sanchovaz)
+              (@Moryganov)
             </a>
           </p>
         </div>

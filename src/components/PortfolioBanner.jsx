@@ -2,7 +2,7 @@ import { ArrowUpRight, Code2 } from "lucide-react";
 import { Button } from "./ui";
 import Reveal from "./Reveal";
 
-const PORTFOLIO_URL = "https://t.me/Sanchovaz";
+const PORTFOLIO_URL = "https://t.me/Moryganov";
 
 /** Авторская плашка-связка с портфолио разработчика перед футером. */
 export default function PortfolioBanner() {
